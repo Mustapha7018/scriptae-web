@@ -1,0 +1,113 @@
+:root {
+  --ink: #1c1530;
+  --indigo: #231a44;
+  --indigo-deep: #181133;
+  --paper: #f5f2ea;
+  --paper-soft: #efeae0;
+  --gold: #c2a368;
+  --gold-soft: #d8c294;
+  --lilac: #9d8fd0;
+  --muted: rgba(28, 21, 48, 0.62);
+  --muted-light: rgba(238, 233, 220, 0.6);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--indigo-deep);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1240px, 100% - clamp(2.5rem, 8vw, 8rem));
+  margin-inline: auto;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-label::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-label--light {
+  color: var(--muted-light);
+}
+
+/* Shared reveal helpers (animated by GSAP).
+   Padding + negative margin gives italic overshoot and descenders
+   room inside the overflow-hidden mask without shifting layout. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.14em 0.16em;
+  margin: -0.08em -0.14em -0.16em;
+}
+
+.reveal-line > span {
+  display: block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
